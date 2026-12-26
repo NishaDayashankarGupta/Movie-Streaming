@@ -1,0 +1,119 @@
+/* FEATURED POSTER */
+.featured {
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding-bottom: 50px;
+}
+
+/* Dark layer over the image */
+.featured-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.4) 50%,
+    rgba(0, 0, 0, 0.2) 100%
+  );
+}
+
+
+
+.featured-content {
+  max-width: 600px;
+  position: relative;
+}
+
+/* Title */
+.featured-title {
+  color: #fff;
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+/* Genres (red) */
+.featured-genres {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 8px;
+  color: #ff0000;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Year and duration */
+.featured-meta {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 10px;
+  color: #ff0000;
+  font-size: 14px;
+}
+
+.featured-meta span{
+     background: rgba(255, 255, 255, 0.15);
+  padding:8px 10px;
+  border-radius: 8px;
+}
+
+/* Description */
+.featured-desc {
+  color: #ddd;
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+/* Buttons */
+.featured-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.featured .btn {
+  padding: 12px 24px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.3s;
+}
+
+.featured .btn-play {
+  background: #ff0000;
+  color: #fff;
+}
+
+.featured .btn-play:hover {
+  background: #cc0000;
+}
+
+.featured .btn-trailer {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.featured .btn-trailer:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .featured {
+    min-height: 60vh;
+  }
+
+  .featured-title {
+    font-size: 26px;
+  }
+}

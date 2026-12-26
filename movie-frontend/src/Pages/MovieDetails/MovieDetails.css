@@ -1,0 +1,198 @@
+
+.movie-details {
+    min-height: 100vh;
+    padding: 120px 0 60px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    color: #fff;
+}
+
+/* dark layer so text is readable */
+.movie-details::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.movie-details .container {
+    position: relative;   /* stay above the dark layer */
+    z-index: 2;
+}
+
+.details-wrap {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.details-poster {
+    flex: 0 0 300px;
+}
+
+.details-poster img {
+    width: 100%;
+    border-radius: 12px;
+    display: block;
+}
+
+.details-info {
+    flex: 1;
+}
+
+.details-info h1 {
+    font-size: 42px;
+    margin: 0 0 10px;
+}
+
+.details-meta {
+    color: #bbb;
+    margin-bottom: 14px;
+}
+
+.details-genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.details-genres span {
+    padding: 6px 14px;
+    border: 1px solid #e50914;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.details-rating {
+    font-size: 18px;
+    margin-bottom: 14px;
+}
+
+.details-overview {
+    line-height: 1.7;
+    color: #ddd;
+    margin-bottom: 20px;
+}
+
+.details-info h3 {
+    margin: 0 0 8px;
+}
+
+.details-cast {
+    color: #ccc;
+}
+
+.details-trailer {
+    margin-top: 50px;
+}
+
+.details-trailer iframe {
+    width: 100%;
+    max-width: 900px;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 12px;
+}
+
+.details-msg {
+    color: #fff;
+    text-align: center;
+    padding: 150px 0;
+}
+
+.details-btn {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 20px 0;
+}
+
+.btn-watch,
+.btn-wishlist {
+    padding: 12px 26px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.btn-watch:hover,
+.btn-wishlist:hover {
+    transform: translateY(-2px);
+}
+
+/* Watch Now: filled red */
+.btn-watch {
+    background: #e50914;
+    color: #fff;
+    border: none;
+}
+
+.btn-watch:hover {
+    background: #c40811;
+    border-color: #c40811;
+}
+
+.btn-add {
+    background-color: #e50914;
+    color: white;
+}
+
+.btn-added {
+    background-color: #444;
+    color: white;
+}
+
+/* Wishlist: outline */
+.btn-wishlist {
+    background: transparent;
+    color: #fff;
+    border: 2px solid #fff;
+}
+
+.btn-wishlist:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* after adding */
+.btn-wishlist.added {
+    background: #fff;
+    color: #111;
+}
+
+/* no trailer */
+.btn-watch:disabled {
+    background: #444;
+    border-color: #444;
+    color: #aaa;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+
+/* mobile */
+@media (max-width: 767px) {
+    .details-wrap {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .details-poster {
+        flex: none;
+        width: 220px;
+    }
+
+    .details-info h1 {
+        font-size: 28px;
+    }
+
+    .details-genres {
+        justify-content: center;
+    }
+}

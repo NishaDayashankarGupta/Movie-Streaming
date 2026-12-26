@@ -1,0 +1,86 @@
+.top-artist {
+    padding: 40px 0;
+    background: #0b0b0f
+}
+
+.top-artist .heading {
+    margin-bottom: 24px;
+}
+
+
+
+/* each artist card */
+.top-artist .artist {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 10px;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* round image box */
+.top-artist .artist-img {
+    width: 120px;
+    height: 120px;
+}
+
+.top-artist .artist-img img {
+    width:100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;  
+     border:2px solid #e50914;
+    transition: transform 0.4s;
+}
+
+.top-artist .artist-img img:hover{
+   
+    transform: scale(1.1);
+}
+
+
+
+.top-artist .artist h3 {
+   font-size: 14px;
+   color: #fff;
+   letter-spacing: 1px;
+   margin-top: 10px;
+}
+
+.top-artist .artist p {
+   font-size: 12px;
+   color: #e50914;
+}
+
+/* Swiper arrows */
+.top-artist .swiper-button-next,
+.top-artist .swiper-button-prev {
+    color: #fff;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.4);
+  transition: 0.3s;
+}
+
+
+.top-artist .swiper-button-next svg,
+.top-artist .swiper-button-prev svg {
+  width: 16px;
+  height: 16px;
+}
+
+.top-artist .swiper-button-next:hover,
+.top-artist .swiper-button-prev:hover {
+  background: #ff0000;
+}
+
+
+/* center the message */
+
+.top-artist .status-message {
+    text-align: center;
+    padding: 40px 0;
+    opacity: 0.7;
+}

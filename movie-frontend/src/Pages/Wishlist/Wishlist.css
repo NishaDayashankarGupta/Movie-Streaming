@@ -1,0 +1,125 @@
+.wishlist {
+    min-height: 100vh;
+    background-color: #141414;
+    color: #ffffff;
+    padding: 100px 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.wishlist h1 {
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    border-left: 4px solid #e50914;
+    padding-left: 15px;
+}
+
+.wishlist p{
+margin-bottom: 30px;
+color: #aaa;
+padding-left: 20px;
+}
+
+.wishlist-container {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+}
+
+.wishlist-card {
+    background-color: #202020;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.card-img{
+    width: 215px;
+    height: 320px;
+}
+.card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.wishlist-card h2 {
+    font-size: 16px;
+    font-weight: 500;
+    padding: 15px 12px;
+    margin: 0;
+}
+
+.wishlist-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.8);
+}
+
+.wishlist-card:hover h2 {
+    color: #e50914;
+}
+
+.remove-btn {
+    width: calc(100% - 24px);
+    margin: 0 12px 15px;
+    padding: 10px;
+
+    background: transparent;
+    color: #e50914;
+
+    border: 1px solid #e50914;
+    border-radius: 5px;
+
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.remove-btn:hover {
+    background: #e50914;
+    color: white;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .wishlist-container {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .wishlist {
+        padding: 80px 20px;
+    }
+
+    .wishlist-container {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+    }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+    .wishlist h1 {
+        font-size: 24px;
+    }
+
+    .wishlist-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .wishlist-card h2 {
+        font-size: 14px;
+        padding: 10px;
+    }
+}

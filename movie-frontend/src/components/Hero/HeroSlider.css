@@ -1,0 +1,109 @@
+/* HERO BANNER */
+.hero-banner {
+  height: 90vh;
+}
+
+.hero-banner .swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-banner .swiper-slide.slide {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  padding-top: 70px;
+}
+
+.movie-title {
+  color: #fff;
+  font-size: 56px;
+  margin: 15px 0;
+  font-weight: 600;
+}
+
+.movie-meta {
+  display: flex;
+  gap: 10px;
+  font-size: 14px;
+  color: #ff0000;
+}
+
+.movie-meta span {
+  font-weight: 600;
+}
+
+.movie-desc {
+  margin: 20px 0;
+  line-height: 1.6;
+  color: #ddd;
+}
+
+/* BUTTONS */
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.btn {
+  padding: 12px 24px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-play {
+  background: #ff0000;
+  color: #fff;
+}
+
+.btn-trailer {
+  background: #ffffff26;
+  color: #fff;
+  border: 1px solid #ffffff4d;
+}
+
+.hero-banner .swiper-button-next,
+.hero-banner .swiper-button-prev {
+  color: #fff;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.4);
+  transition: 0.3s;
+}
+
+.hero-banner .swiper-button-next svg,
+.hero-banner .swiper-button-prev svg {
+  width: 18px;
+  height: 18px;
+}
+
+.hero-banner .swiper-button-next:hover,
+.hero-banner .swiper-button-prev:hover {
+  background: #ff0000;
+}

@@ -1,0 +1,77 @@
+/* CATEGORY SECTION */
+.category {
+   padding: 40px 0;
+  background: #0b0b0f;
+}
+
+
+
+/* Heading */
+.category .heading {
+  margin-bottom: 18px;
+}
+
+.category .titleheading {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* Card */
+.category-card {
+  display: block;
+  text-decoration: none;
+}
+
+.img-card{
+    width: 180px;
+    height: 130px;
+}
+.img-card img {
+  width: 100%;
+  height: 100%;
+  /* aspect-ratio: 3 / 4; */
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.category-card:hover img {
+  transform: scale(1.05);
+}
+
+.category-card h3 {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+/* Swiper arrows */
+.category .swiper-button-next,
+.category .swiper-button-prev {
+  color: #fff;
+  background: rgba(0, 0, 0, 0.6);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+
+.category .swiper-button-next svg,
+.category .swiper-button-prev svg {
+  width: 12px;
+  height: 12px;
+}
+
+.category .swiper-button-next:hover,
+.category .swiper-button-prev:hover {
+  background: #ff0000;
+}
+
+@media (max-width: 768px) {
+  .category .swiper-button-next,
+  .category .swiper-button-prev {
+    display: none;
+  }
+}
