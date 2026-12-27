@@ -1,5 +1,9 @@
+
+
 const express = require('express')
 const cors = require('cors')
+
+require('dotenv').config()
 // import offers from './offer.js'
 const offers = require('./offer.js')
 const whoWeAre = require('./whoweare.js')
@@ -9,6 +13,8 @@ const app = express()
 
 app.use(cors())
 app.use('/images', express.static('public/images'))
+
+
 
 // offer
 app.get('/api/offers', (req, res)=>{
@@ -26,6 +32,47 @@ app.use('/api/team', (req,res)=>{
     res.json(team)
 })
 
+// TMDB Movies API
+app.get('/api/movies', async (req, res) => {
+    try {
+        const response = await fetch(
+            `https://api.themoviedb.org/3/movie/top_rated?api_key=${process.env.TMDB_API_KEY}`
+        );
+
+        const data = await response.json();
+
+        res.json(data);
+    } catch (error) {
+       console.log(error);
+
+    res.status(500).json({
+        message: 'Failed to fetch movies'
+    });
+    }
+});
+
+// TMDB Movie Details API
+app.get('/api/movies/:id', async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        const response = await fetch(
+            `https://api.themoviedb.org/3/movie/${id}?api_key=${process.env.TMDB_API_KEY}&append_to_response=videos,credits`
+        );
+
+        const data = await response.json();
+
+        res.status(response.status).json(data);
+
+    } catch (error) {
+        console.log(error);
+
+        res.status(500).json({
+            message: 'Failed to fetch movie details'
+        });
+    }
+});
+
 app.listen('8000', ()=> 
-    console.log('server rnnning on 8000')
+    console.log('server running on 8000')
 )
