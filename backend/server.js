@@ -17,18 +17,18 @@ app.use('/images', express.static('public/images'))
 
 
 // offer
-app.get('/api/offers', (req, res)=>{
+app.get('/api/offers', (req, res) => {
     res.json(offers)
 })
 
 // who we are
-app.get('/api/whoweare', (req,res)=>{
+app.get('/api/whoweare', (req, res) => {
     res.json(whoWeAre)
 })
 
 // team
 
-app.use('/api/team', (req,res)=>{
+app.use('/api/team', (req, res) => {
     res.json(team)
 })
 
@@ -43,11 +43,11 @@ app.get('/api/movies', async (req, res) => {
 
         res.json(data);
     } catch (error) {
-       console.log(error);
+        console.log(error);
 
-    res.status(500).json({
-        message: 'Failed to fetch movies'
-    });
+        res.status(500).json({
+            message: 'Failed to fetch movies'
+        });
     }
 });
 
@@ -97,7 +97,42 @@ app.get('/api/genre/:id', async (req, res) => {
 });
 
 
+// TMDB Hero Slider API
+app.get('/api/hero', async (req, res) => {
+    try {
+        const { endpoint } = req.query;
+        
+        const allowedEndpoints = [
+            '/movie/popular',
+            '/movie/top_rated',
+            '/movie/now_playing',
+            '/movie/upcoming'
+        ];
 
-app.listen('8000', ()=> 
+        if (!allowedEndpoints.includes(endpoint)) {
+            return res.status(400).json({
+                message: 'Invalid endpoint'
+            });
+        }
+
+        const response = await fetch(
+            `https://api.themoviedb.org/3${endpoint}?api_key=${process.env.TMDB_API_KEY}`
+        );
+
+        const data = await response.json();
+
+        res.status(response.status).json(data);
+
+    } catch (error) {
+        console.log(error);
+
+        res.status(500).json({
+            message: 'Failed to fetch hero movies'
+        });
+    }
+});
+
+
+app.listen('8000', () =>
     console.log('server running on 8000')
 )

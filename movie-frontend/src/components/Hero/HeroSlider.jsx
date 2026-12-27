@@ -15,7 +15,7 @@ import './HeroSlider.css'
 import { CiPlay1 } from "react-icons/ci";
 import { FaFilm } from "react-icons/fa6";
 
-const KEY = import.meta.env.VITE_API_KEY_TMDB;
+// const KEY = import.meta.env.VITE_API_KEY_TMDB;
 const IMG = "https://image.tmdb.org/t/p/original";
 
 const HeroSlider = ({ endpoint }) => {
@@ -27,7 +27,12 @@ const HeroSlider = ({ endpoint }) => {
         const fetchmovie = async () => {
             try {
 
-                const response = await fetch(`https://api.themoviedb.org/3${endpoint}?api_key=${KEY}`)
+                // const response = await fetch(`https://api.themoviedb.org/3${endpoint}?api_key=${KEY}`)
+
+                const response = await fetch(
+                    `https://movie-streaming-awom.vercel.app/api/hero?endpoint=${encodeURIComponent(endpoint)}`
+                );
+
                 const data = await response.json();
 
                 //if img is not available then it doesnt show
@@ -48,7 +53,7 @@ const HeroSlider = ({ endpoint }) => {
                     latest.map(async (movie) => {
 
                         const detailResponse = await fetch(
-                            `https://api.themoviedb.org/3/movie/${movie.id}?api_key=${KEY}`
+                            `https://movie-streaming-awom.vercel.app/api/movies/${movie.id}`
                         );
 
                         return await detailResponse.json();
