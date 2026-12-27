@@ -38,7 +38,7 @@ const MovieDetails = () => {
                 // )
 
                 const response = await fetch(
-                    `/api/movies/${id}`
+                    `https://movie-streaming-awom.vercel.app/api/movies/${id}`
                 )
                 const data = await response.json()
                 console.log(data)
