@@ -4,7 +4,8 @@ import Navbar from '../../components/Navbar/Navbar'
 import { useParams } from 'react-router-dom';
 import './GenrePage.css'
 
-const KEY = import.meta.env.VITE_API_KEY_TMDB;
+// const KEY = import.meta.env.VITE_API_KEY_TMDB;
+
 const IMG = "https://image.tmdb.org/t/p/w500";
 
 const GenrePage = () => {
@@ -29,9 +30,14 @@ const GenrePage = () => {
     const fetchGenreMovies = async () => {
       try {
 
+        // const response = await fetch(
+        //   `https://api.themoviedb.org/3/discover/movie?api_key=${KEY}&with_genres=${id}&page=${page}`
+        // )
+
         const response = await fetch(
-          `https://api.themoviedb.org/3/discover/movie?api_key=${KEY}&with_genres=${id}&page=${page}`
+          `https://movie-streaming-awom.vercel.app/api/genre/${id}?page=${page}`
         )
+
         const data = await response.json();
         // console.log(data);
         // setMovies(data.results)

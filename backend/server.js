@@ -73,6 +73,31 @@ app.get('/api/movies/:id', async (req, res) => {
     }
 });
 
+// TMDB Genre Movies API
+app.get('/api/genre/:id', async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { page = 1 } = req.query;
+
+        const response = await fetch(
+            `https://api.themoviedb.org/3/discover/movie?api_key=${process.env.TMDB_API_KEY}&with_genres=${id}&page=${page}`
+        );
+
+        const data = await response.json();
+
+        res.status(response.status).json(data);
+
+    } catch (error) {
+        console.log(error);
+
+        res.status(500).json({
+            message: 'Failed to fetch genre movies'
+        });
+    }
+});
+
+
+
 app.listen('8000', ()=> 
     console.log('server running on 8000')
 )
