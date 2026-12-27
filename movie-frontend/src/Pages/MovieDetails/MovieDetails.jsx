@@ -6,7 +6,7 @@ import './MovieDetails.css'
 import { useDispatch, useSelector } from 'react-redux';
 import { addMovie, removeMovie } from '../../redux/watchlistSlice';
 
-const KEY = import.meta.env.VITE_API_KEY_TMDB
+// const KEY = import.meta.env.VITE_API_KEY_TMDB
 const IMG = "https://image.tmdb.org/t/p/original"
 const POSTER = "https://image.tmdb.org/t/p/w500"
 
@@ -33,8 +33,12 @@ const MovieDetails = () => {
 
         const fetchMovie = async () => {
             try {
+                // const response = await fetch(
+                //     `https://api.themoviedb.org/3/movie/${id}?api_key=${KEY}&append_to_response=videos,credits`
+                // )
+
                 const response = await fetch(
-                    `https://api.themoviedb.org/3/movie/${id}?api_key=${KEY}&append_to_response=videos,credits`
+                    `/api/movies/${id}`
                 )
                 const data = await response.json()
                 console.log(data)
@@ -95,7 +99,7 @@ const MovieDetails = () => {
 
                             <div className="details-btn">
                                 <button className='btn-watch'>Watch Now</button>
-                               
+
                                 <button className={`btn-watch ${isAdded ? "btn-added" : "btn-add"}`}
                                     onClick={() => {
                                         if (isAdded) {
